@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan epg-data
+          git switch --orphan epg-data-publish
           git rm -rf . >/dev/null 2>&1 || true
           cp epg-merged.xml.gz epg.xml.gz
           cp epg-merged.xml epg.xml
@@ -61,7 +61,7 @@ jobs:
           EOF
           git add epg.xml.gz epg.xml SOURCES.txt
           git commit -m "Update merged XMLTV data"
-          git push --force origin HEAD:epg-data
+          git push --force origin HEAD:refs/heads/epg-data
 
       - name: Validate merged EPG
         shell: bash
