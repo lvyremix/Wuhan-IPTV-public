@@ -2,12 +2,12 @@
   "schema_version": 1,
   "source_playlist": "MrEsquire/myiptv:wuhan-IPTV-FCC.m3u",
   "generated_at": "2026-12-01",
-  "note": "频道映射已按当前 XMLTV 的 channel id 与 display-name 核验；matched_by_xmltv_display_name 表示依据节目单显示名称或明确频道别名修正。模糊匹配和无匹配项仍待人工核实。",
+  "note": "tvg_id 可能来自主 EPG（wwwsta/51zmt）或补充 EPG（ihomemix）；epg_source=ihomemix 表示使用补充源频道 ID。最终是否有实际节目数据，以合并 XMLTV 的 programme 覆盖检查为准。",
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
-    "with_tvg_id": 188,
-    "needs_mapping": 17
+    "with_tvg_id": 194,
+    "needs_mapping": 11
   },
   "channels": [
     {
