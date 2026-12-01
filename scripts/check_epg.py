@@ -95,7 +95,8 @@ def main():
             programme_counts[channel_id] += 1
 
     discontinued = [c for c in data["channels"] if c.get("epg_status") == "channel_discontinued"]
-    channels = [c for c in data["channels"] if c.get("epg_status") != "channel_discontinued"]
+    ignored = [c for c in data["channels"] if c.get("epg_status") == "ignored_no_epg"]
+    channels = [c for c in data["channels"] if c.get("epg_status") not in ("channel_discontinued", "ignored_no_epg")]
     present = [c for c in channels if c.get("tvg_id") and c["tvg_id"] in xml_ids]
     present_with_programmes = [c for c in present if programme_counts.get(c["tvg_id"], 0) > 0]
     channels_with_programmes = sum(1 for channel_id in xml_ids if programme_counts.get(channel_id, 0) > 0)
@@ -110,6 +111,7 @@ def main():
     print(f"IDs not found in XMLTV: {len(absent)}")
     print(f"Channels needing an ID: {len(missing)}")
     print(f"Channels marked discontinued: {len(discontinued)}")
+    print(f"Channels ignored by configuration: {len(ignored)}")
     print(f"Forbidden XML control bytes removed: {removed_controls}")
     print(f"Bare ampersands escaped: {escaped_ampersands}")
 
