@@ -64,10 +64,13 @@ def append_secondary(path, out, primary_ids, primary_programme_ids):
         for event, elem in ET.iterparse(fh, events=("end",)):
             if elem.tag == "channel":
                 channel_id = elem.get("id")
-                if channel_id and channel_id not in primary_ids and channel_id not in secondary_ids:
+                if channel_id and channel_id not in secondary_ids:
                     secondary_ids.add(channel_id)
-                    write_element(out, elem)
-                    channel_count += 1
+                    if channel_id not in primary_ids:
+                        write_element(out, elem)
+                        channel_count += 1
+                    else:
+                        skipped_channels += 1
                 else:
                     skipped_channels += 1
                 elem.clear()
