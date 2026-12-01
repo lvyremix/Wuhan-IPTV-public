@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_playlist": "MrEsquire/myiptv:wuhan-IPTV-FCC.m3u",
   "generated_at": "2026-12-01",
-  "note": "tvg_id 可能来自主 EPG（wwwsta/51zmt）或补充 EPG（ihomemix）；epg_source=ihomemix 表示使用补充源频道 ID。最终是否有实际节目数据，以合并 XMLTV 的 programme 覆盖检查为准。",
+  "note": "tvg_id 可能来自主 EPG（wwwsta/51zmt）或补充 EPG（ihomemix）；epg_source=ihomemix 表示使用补充源频道 ID。映射以实际 XMLTV 频道与节目数据为准。",
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
@@ -210,9 +210,9 @@
     {
       "name": "湖北经视 HD",
       "tvg_name": "湖北经视",
-      "tvg_id": "1784",
+      "tvg_id": "288",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_programme_page"
     },
     {
       "name": "湖北公共·新闻 HD",
@@ -1141,9 +1141,9 @@
     {
       "name": "湖北经视 SD",
       "tvg_name": "湖北经视",
-      "tvg_id": "1784",
+      "tvg_id": "288",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_programme_page"
     },
     {
       "name": "湖北公共·新闻 SD",
