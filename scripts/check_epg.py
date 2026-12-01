@@ -17,7 +17,6 @@ def read_xml(path):
         raw = fh.read()
 
     # XML 1.0 forbids these ASCII control bytes (except TAB, LF and CR).
-    # Some XMLTV feeds contain stray controls inside otherwise valid UTF-8 XML.
     cleaned, removed = re.subn(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", raw)
 
     if not cleaned.lstrip().startswith(b"<?xml") and not cleaned.lstrip().startswith(b"<tv"):
@@ -30,17 +29,22 @@ def read_xml(path):
     try:
         root = ET.parse(io.BytesIO(cleaned)).getroot()
     except ET.ParseError as exc:
-        # Include nearby bytes to distinguish bad encoding, truncation and malformed XML.
         match = re.search(r"line (\d+), column (\d+)", str(exc))
         detail = ""
         if match:
             line, column = map(int, match.groups())
             lines = cleaned.splitlines()
             if 1 <= line <= len(lines):
-                row = lines[line - 1]
-                start = max(0, column - 24)
-                end = min(len(row), column + 24)
-                detail = f" Nearby bytes (hex): {row[start:end].hex()}"
+                # Expat reports a character column; convert using decoded text.
+                row_text = lines[line - 1].decode("utf-8", errors="replace")
+                start = max(0, column - 160)
+                end = min(len(row_text), column + 160)
+                context = row_text[start:end]
+                detail = (
+                    f"\nContext (repr): {context!r}"
+                    f"\nContext UTF-8 bytes (hex): {context.encode('utf-8').hex()}"
+                    f"\nReported character column: {column}; line length: {len(row_text)}"
+                )
         raise ValueError(
             f"XMLTV parsing failed after removing {removed} forbidden control byte(s): "
             f"{exc}.{detail}"
@@ -78,7 +82,6 @@ def main():
         for c in missing:
             print(f'- {c["name"]} [{c["group"]}]')
 
-    # Non-zero means incomplete mapping, not necessarily a bad XMLTV file.
     return 1 if absent or missing else 0
 
 
