@@ -81,7 +81,7 @@ def main():
             key = norm(name)
             if key:
                 matches.extend(by_name_group.get((key, group_key), []))
-        matches = list({(m.get("name"), m.get("group"), m.get("tvg_id")): m for m in matches}.values())
+        matches = list({str(m.get("tvg_id")): m for m in matches}.values())
         if not matches:
             for name in names:
                 key = norm(name)
