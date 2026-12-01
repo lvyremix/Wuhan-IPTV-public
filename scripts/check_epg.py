@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
-"""Validate channel-map.json IDs against a local XMLTV file (.xml or .xml.gz)."""
+"""Validate M3U channel IDs against a local XMLTV file (.xml or .xml.gz)."""
 import argparse
+import difflib
 import gzip
 import io
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from pathlib import Path
+
+
+def normalize_name(value):
+    value = unicodedata.normalize("NFKC", value or "").casefold()
+    # Ignore common quality suffixes when comparing channel display names.
+    value = re.sub(r"\b(?:uhd|4k|8k|hdr|fhd|hd|sd)\b", "", value)
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", value)
 
 
 def read_xml(path):
@@ -16,11 +26,9 @@ def read_xml(path):
     with opener(p, "rb") as fh:
         raw = fh.read()
 
-    # XML 1.0 forbids these ASCII control bytes (except TAB, LF and CR).
     cleaned, removed_controls = re.subn(
         rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", raw
     )
-
     if not cleaned.lstrip().startswith(b"<?xml") and not cleaned.lstrip().startswith(b"<tv"):
         preview = cleaned[:160].decode("utf-8", errors="replace")
         raise ValueError(
@@ -28,9 +36,7 @@ def read_xml(path):
             f"First bytes: {preview!r}"
         )
 
-    # Escape ampersands that do not begin one of XML's five predefined
-    # entities or a numeric character reference. This repairs common feed
-    # mistakes such as "Blippi & Friends" without double-escaping "&amp;".
+    # Repair bare ampersands without double-escaping valid XML entities.
     cleaned, escaped_ampersands = re.subn(
         rb"&(?!amp;|lt;|gt;|apos;|quot;|#(?:[0-9]+|x[0-9A-Fa-f]+);)",
         b"&amp;",
@@ -47,18 +53,11 @@ def read_xml(path):
             lines = cleaned.splitlines()
             if 1 <= line <= len(lines):
                 row_text = lines[line - 1].decode("utf-8", errors="replace")
-                start = max(0, column - 160)
-                end = min(len(row_text), column + 160)
-                context = row_text[start:end]
-                detail = (
-                    f"\nContext (repr): {context!r}"
-                    f"\nContext UTF-8 bytes (hex): {context.encode('utf-8').hex()}"
-                    f"\nReported character column: {column}; line length: {len(row_text)}"
-                )
+                context = row_text[max(0, column - 160):column + 160]
+                detail = f"\nContext (repr): {context!r}"
         raise ValueError(
-            "XMLTV parsing failed after repairing "
-            f"{removed_controls} control byte(s) and "
-            f"{escaped_ampersands} bare ampersand(s): {exc}.{detail}"
+            f"XMLTV parse failed after removing {removed_controls} control byte(s) "
+            f"and escaping {escaped_ampersands} bare ampersand(s): {exc}.{detail}"
         ) from exc
 
     return root, removed_controls, escaped_ampersands
@@ -72,7 +71,23 @@ def main():
 
     data = json.loads(Path(args.map).read_text(encoding="utf-8"))
     root, removed_controls, escaped_ampersands = read_xml(args.xmltv)
-    xml_ids = {x.get("id") for x in root.findall("channel") if x.get("id")}
+
+    xml_ids = set()
+    names_by_id = defaultdict(set)
+    ids_by_name = defaultdict(set)
+    for channel in root.findall("channel"):
+        channel_id = channel.get("id")
+        if not channel_id:
+            continue
+        xml_ids.add(channel_id)
+        for node in channel.findall("display-name"):
+            display_name = "".join(node.itertext()).strip()
+            if display_name:
+                names_by_id[channel_id].add(display_name)
+                key = normalize_name(display_name)
+                if key:
+                    ids_by_name[key].add(channel_id)
+
     channels = data["channels"]
     present = [c for c in channels if c.get("tvg_id") and c["tvg_id"] in xml_ids]
     absent = [c for c in channels if c.get("tvg_id") and c["tvg_id"] not in xml_ids]
@@ -85,6 +100,51 @@ def main():
     print(f"Forbidden XML control bytes removed: {removed_controls}")
     print(f"Bare ampersands escaped: {escaped_ampersands}")
 
+    # Name-based suggestions are diagnostic only; they never overwrite IDs.
+    unresolved = absent + missing
+    print("\nName-based matching suggestions (review before changing IDs):")
+    exact_count = 0
+    for c in unresolved:
+        candidates = []
+        for value in (c.get("tvg_name"), c.get("name")):
+            key = normalize_name(value)
+            if key:
+                candidates.extend(sorted(ids_by_name.get(key, set())))
+        candidates = list(dict.fromkeys(candidates))
+        if candidates:
+            exact_count += 1
+            details = []
+            for candidate_id in candidates:
+                labels = ", ".join(sorted(names_by_id[candidate_id])[:3])
+                details.append(f"{candidate_id} ({labels})")
+            print(f'- EXACT | {c["name"]} | ' + " ; ".join(details))
+            continue
+
+        source_names = [c.get("tvg_name", ""), c.get("name", "")]
+        scored = {}
+        for source_name in source_names:
+            key = normalize_name(source_name)
+            if not key:
+                continue
+            for xml_name, candidate_ids in ids_by_name.items():
+                score = difflib.SequenceMatcher(None, key, xml_name).ratio()
+                if score >= 0.72:
+                    for candidate_id in candidate_ids:
+                        if score > scored.get(candidate_id, (0, ""))[0]:
+                            label = ", ".join(sorted(names_by_id[candidate_id])[:2])
+                            scored[candidate_id] = (score, label)
+        best = sorted(scored.items(), key=lambda item: item[1][0], reverse=True)[:3]
+        if best:
+            suggestions = " ; ".join(
+                f"{candidate_id} ({score:.2f}, {label})"
+                for candidate_id, (score, label) in best
+            )
+            print(f'- REVIEW | {c["name"]} | {suggestions}')
+        else:
+            print(f'- NO NAME MATCH | {c["name"]} [{c["group"]}]')
+
+    print(f"\nExact name matches among unresolved playlist entries: {exact_count}")
+
     if absent:
         print("\nIDs not found:")
         for c in absent:
@@ -94,6 +154,7 @@ def main():
         for c in missing:
             print(f'- {c["name"]} [{c["group"]}]')
 
+    # Existing-ID and missing-ID gaps remain non-zero until reviewed and fixed.
     return 1 if absent or missing else 0
 
 
