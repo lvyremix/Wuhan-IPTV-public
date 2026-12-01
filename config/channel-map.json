@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_playlist": "MrEsquire/myiptv:wuhan-IPTV-FCC.m3u",
   "generated_at": "2026-12-01",
-  "note": "tvg_id 可能来自主 EPG（wwwsta/51zmt）或补充 EPG（ihomemix）；epg_source=ihomemix 表示使用补充源频道 ID。映射以实际 XMLTV 频道与节目数据为准。",
+  "note": "tvg_id 可能来自主 EPG（wwwsta/51zmt）或补充 EPG（ihomemix）；epg_source=ihomemix 表示使用补充源频道 ID。映射以实际 XMLTV 频道与节目数据为准。 未找到可靠节目数据的频道可标记 ignored_no_epg，检测时跳过，不参与未命中统计。",
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
@@ -220,7 +220,7 @@
       "tvg_name": "湖北公共·新闻",
       "tvg_id": "1783",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "湖北生活 HD",
@@ -263,7 +263,7 @@
       "tvg_name": "中国交通·湖北",
       "tvg_id": "1994",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉新闻综合 HD",
@@ -277,28 +277,28 @@
       "tvg_name": "武汉电视剧",
       "tvg_id": "1788",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉科技生活 HD",
       "tvg_name": "武汉科技生活",
       "tvg_id": "1789",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉文体 HD",
       "tvg_name": "武汉文体",
       "tvg_id": "1791",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉教育 HD",
       "tvg_name": "武汉教育",
       "tvg_id": "1795",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "蔡甸综合 HD",
@@ -623,35 +623,35 @@
       "tvg_name": "CCTV-世界地理",
       "tvg_id": "6560",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CCTV-兵器科技 HD",
       "tvg_name": "CCTV-兵器科技",
       "tvg_id": "6563",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CCTV-女性时尚 HD",
       "tvg_name": "CCTV-女性时尚",
       "tvg_id": "61564",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CCTV-风云音乐 HD",
       "tvg_name": "CCTV-风云音乐",
       "tvg_id": "6557",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CCTV-风云足球 HD",
       "tvg_name": "CCTV-风云足球",
       "tvg_id": "6000",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CCTV-央视台球 HD",
@@ -688,7 +688,7 @@
       "tvg_name": "中央新影-老故事",
       "tvg_id": "6594",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "CETV-1 HD",
@@ -808,7 +808,7 @@
       "tvg_name": "茶频道",
       "tvg_id": "6585",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "快乐垂钓 HD",
@@ -822,7 +822,7 @@
       "tvg_name": "先锋乒羽",
       "tvg_id": "6602",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "梨园频道 HD",
@@ -865,7 +865,7 @@
       "tvg_name": "新动漫",
       "tvg_id": "1307",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "财富天下 SD",
@@ -1153,7 +1153,7 @@
       "tvg_name": "湖北公共·新闻",
       "tvg_id": "1783",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "湖北生活 SD",
@@ -1203,21 +1203,21 @@
       "tvg_name": "武汉电视剧",
       "tvg_id": "1788",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉科技生活 SD",
       "tvg_name": "武汉科技生活",
       "tvg_id": "1789",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "武汉文体 SD",
       "tvg_name": "武汉文体",
       "tvg_id": "1791",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "北京卫视 SD",
