@@ -305,21 +305,21 @@
       "tvg_name": "蔡甸综合",
       "tvg_id": null,
       "group": "湖北台",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "阳新综合 HD",
       "tvg_name": "阳新综合",
       "tvg_id": null,
       "group": "湖北台",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "房县综合 HD",
       "tvg_name": "房县综合",
       "tvg_id": null,
       "group": "湖北台",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "北京卫视 4KHDR",
@@ -681,7 +681,7 @@
       "tvg_name": "中央新影-中学生",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "中央新影-老故事 SD",
@@ -908,7 +908,7 @@
       "tvg_name": "央广购物",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "聚鲨环球精选 SD",
@@ -922,7 +922,7 @@
       "tvg_name": "优购物",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "湖南卫视 4KHDR",
@@ -1450,21 +1450,21 @@
       "tvg_name": "优购物",
       "tvg_id": null,
       "group": "备用频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "九屏导视",
       "tvg_name": "九屏导视",
       "tvg_id": null,
       "group": "测试频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     },
     {
       "name": "四屏导视",
       "tvg_name": "四屏导视",
       "tvg_id": null,
       "group": "测试频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "ignored_no_epg"
     }
   ],
   "epg_sources": [
