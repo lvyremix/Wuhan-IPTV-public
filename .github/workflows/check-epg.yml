@@ -15,29 +15,45 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download XMLTV
+      - name: Download primary XMLTV
         shell: bash
         run: |
           set -euo pipefail
           if ! curl -fL --retry 2 --connect-timeout 20 \
-            "https://epg.wwwsta.com/download/e.xml.gz" -o epg.xml.gz; then
+            "https://epg.wwwsta.com/download/e.xml.gz" -o primary.xml.gz; then
             echo "Primary EPG unavailable; trying 51zmt fallback."
             curl -fL --retry 2 --connect-timeout 20 \
-              "https://epg.51zmt.top:8001/e.xml.gz" -o epg.xml.gz
+              "https://epg.51zmt.top:8001/e.xml.gz" -o primary.xml.gz
           fi
-          gzip -t epg.xml.gz
+          gzip -t primary.xml.gz
 
-      - name: Validate channel IDs
+      - name: Download alternate XMLTV
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --connect-timeout 20 \
+            "https://epg.ihomemix.com/epg-cn.xml.gz" -o alternate.xml.gz
+          gzip -t alternate.xml.gz
+
+      - name: Merge XMLTV sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/merge_epg.py primary.xml.gz alternate.xml.gz epg-merged.xml.gz
+          gzip -t epg-merged.xml.gz
+
+      - name: Validate merged EPG
         shell: bash
         run: |
           set +e
-          python3 scripts/check_epg.py epg.xml.gz > epg-report.txt 2>&1
+          python3 scripts/check_epg.py epg-merged.xml.gz > epg-report.txt 2>&1
           result=$?
           cat epg-report.txt
           {
-            echo "## EPG coverage report"
+            echo "## Merged EPG coverage report"
             echo
-            echo 'Source: primary epg.wwwsta.com; fallback 51zmt if download fails.'
+            echo 'Primary: wwwsta (51zmt fallback if download fails).'
+            echo 'Secondary: ihomemix; primary channel IDs take precedence.'
             echo
             echo '~~~text'
             cat epg-report.txt
@@ -45,3 +61,4 @@ jobs:
             echo
             echo "Validation exit code: $result (non-zero means mapping is incomplete)."
           } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
