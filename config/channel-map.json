@@ -6,8 +6,8 @@
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
-    "with_tvg_id": 194,
-    "needs_mapping": 11
+    "with_tvg_id": 195,
+    "needs_mapping": 10
   },
   "channels": [
     {
@@ -737,9 +737,9 @@
     {
       "name": "东方财经 HD",
       "tvg_name": "东方财经",
-      "tvg_id": null,
+      "tvg_id": "159",
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "matched_by_xmltv_programme_page"
     },
     {
       "name": "法制天地 HD",
