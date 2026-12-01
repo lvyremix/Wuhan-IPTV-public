@@ -169,7 +169,16 @@
       "tvg_name": "CGTN-纪录",
       "tvg_id": null,
       "group": "中央台",
-      "epg_status": "needs_mapping"
+      "epg_status": "needs_mapping",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "CGTN纪录",
+          "display_name": "CGTN纪录",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "CGTN-法语 HD",
@@ -554,7 +563,16 @@
       "tvg_name": "兵团卫视",
       "tvg_id": "61",
       "group": "卫视频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "兵团卫视",
+          "display_name": "兵团卫视",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "三沙卫视 SD",
@@ -603,14 +621,32 @@
       "tvg_name": "CCTV-第一剧场",
       "tvg_id": "6558",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "CCTV第一剧场",
+          "display_name": "CCTV第一剧场",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "CCTV-怀旧剧场 HD",
       "tvg_name": "CCTV-怀旧剧场",
       "tvg_id": "6562",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "CCTV怀旧剧场",
+          "display_name": "CCTV怀旧剧场",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "CCTV-世界地理 HD",
@@ -666,7 +702,16 @@
       "tvg_name": "CCTV-电视指南",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "needs_mapping",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "电视指南",
+          "display_name": "电视指南",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "中央新影-中学生 HD",
@@ -708,21 +753,48 @@
       "tvg_name": "欢笑剧场",
       "tvg_id": "1977",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "欢笑剧场",
+          "display_name": "欢笑剧场",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "都市剧场 HD",
       "tvg_name": "都市剧场",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "needs_mapping",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "都市剧场",
+          "display_name": "都市剧场",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "生活时尚 HD",
       "tvg_name": "生活时尚",
       "tvg_id": "1981",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "生活时尚",
+          "display_name": "生活时尚",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "东方财经 HD",
@@ -750,21 +822,48 @@
       "tvg_name": "乐游",
       "tvg_id": "1976",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "乐游",
+          "display_name": "乐游",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "游戏风云 HD",
       "tvg_name": "游戏风云",
       "tvg_id": "1983",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "source_id_present_unverified",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "游戏风云",
+          "display_name": "游戏风云",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "动漫秀场 HD",
       "tvg_name": "动漫秀场",
       "tvg_id": null,
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "needs_mapping",
+      "alternate_epg": [
+        {
+          "source": "https://epg.ihomemix.com/epg-cn.xml.gz",
+          "tvg_id": "动漫秀场",
+          "display_name": "动漫秀场",
+          "status": "candidate_channel_list_only",
+          "note": "Alternate source channel list contains this name; programme data and player compatibility have not yet been verified."
+        }
+      ]
     },
     {
       "name": "卡酷少儿 HD",
