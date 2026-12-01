@@ -1,6 +1,12 @@
 name: Check EPG coverage
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'config/**'
+      - 'scripts/**'
+      - '.github/workflows/check-epg.yml'
   workflow_dispatch:
   schedule:
     - cron: "23 22 * * *"
