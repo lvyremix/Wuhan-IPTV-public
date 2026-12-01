@@ -35,11 +35,21 @@ jobs:
             "https://epg.ihomemix.com/epg-cn.xml.gz" -o alternate.xml.gz
           gzip -t alternate.xml.gz
 
+      - name: Download EPG.PW Gold Classroom schedule
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --connect-timeout 20 \
+            "https://epg.pw/api/epg.xml?channel_id=586921" -o epg-pw-gold.xml
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('epg-pw-gold.xml')"
+
       - name: Merge XMLTV sources
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/merge_epg.py primary.xml.gz alternate.xml.gz epg-merged.xml.gz
+          python3 scripts/merge_epg.py primary.xml.gz alternate.xml.gz epg-base.xml.gz
+          gzip -t epg-base.xml.gz
+          python3 scripts/merge_epg.py epg-base.xml.gz epg-pw-gold.xml epg-merged.xml.gz
           gzip -t epg-merged.xml.gz
           gunzip -c epg-merged.xml.gz > epg-merged.xml
 
