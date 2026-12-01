@@ -59,26 +59,6 @@ jobs:
           gzip -t epg-merged.xml.gz
           gunzip -c epg-merged.xml.gz > epg-merged.xml
 
-      - name: Publish merged EPG
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan epg-data-publish
-          git rm -rf . >/dev/null 2>&1 || true
-          cp epg-merged.xml.gz epg.xml.gz
-          cp epg-merged.xml epg.xml
-          cat > SOURCES.txt <<'EOF'
-          Generated from:
-          - Primary: https://epg.wwwsta.com/download/e.xml.gz (51zmt fallback if unavailable)
-          - Secondary: https://epg.ihomemix.com/epg-cn.xml.gz
-          Merge policy: primary channel IDs and programmes take precedence; secondary-only channel IDs and programmes are appended.
-          EOF
-          git add epg.xml.gz epg.xml SOURCES.txt
-          git commit -m "Update merged XMLTV data"
-          git push --force origin HEAD:refs/heads/epg-data
-
       - name: Validate merged EPG
         shell: bash
         run: |
@@ -99,3 +79,23 @@ jobs:
             echo "Validation exit code: $result (non-zero means mapping is incomplete)."
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
+
+      - name: Publish merged EPG
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan epg-data-publish
+          git rm -rf . >/dev/null 2>&1 || true
+          cp epg-merged.xml.gz epg.xml.gz
+          cp epg-merged.xml epg.xml
+          cat > SOURCES.txt <<'EOF'
+          Generated from:
+          - Primary: https://epg.wwwsta.com/download/e.xml.gz (51zmt fallback if unavailable)
+          - Secondary: https://epg.ihomemix.com/epg-cn.xml.gz
+          Merge policy: primary channel IDs and programmes take precedence; secondary-only channel IDs and programmes are appended.
+          EOF
+          git add epg.xml.gz epg.xml SOURCES.txt
+          git commit -m "Update merged XMLTV data"
+          git push --force origin HEAD:refs/heads/epg-data
