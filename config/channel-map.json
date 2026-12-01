@@ -705,9 +705,10 @@
     {
       "name": "CETV-4 HD",
       "tvg_name": "CETV-4",
-      "tvg_id": "7245",
+      "tvg_id": "中国教育4台",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_alternate_xmltv_channel_list",
+      "epg_source": "ihomemix"
     },
     {
       "name": "欢笑剧场 4K",
@@ -823,9 +824,10 @@
     {
       "name": "梨园频道 HD",
       "tvg_name": "梨园频道",
-      "tvg_id": "6555",
+      "tvg_id": "梨园",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_alternate_xmltv_channel_list",
+      "epg_source": "ihomemix"
     },
     {
       "name": "文物宝库 HD",
@@ -872,9 +874,10 @@
     {
       "name": "国学频道 SD",
       "tvg_name": "国学频道",
-      "tvg_id": "6590",
+      "tvg_id": "国学",
       "group": "专业频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_alternate_xmltv_channel_list",
+      "epg_source": "ihomemix"
     },
     {
       "name": "书画频道 SD",
@@ -1433,9 +1436,10 @@
     {
       "name": "CETV-4 SD",
       "tvg_name": "CETV-4",
-      "tvg_id": null,
+      "tvg_id": "中国教育4台",
       "group": "备用频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "matched_by_alternate_xmltv_channel_list",
+      "epg_source": "ihomemix"
     },
     {
       "name": "优购物 SD",
