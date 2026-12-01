@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_playlist": "MrEsquire/myiptv:wuhan-IPTV-FCC.m3u",
   "generated_at": "2026-12-01",
-  "note": "频道映射已按 XMLTV display-name 核验；matched_by_xmltv_display_name 表示依据节目单显示名称修正。模糊匹配和无匹配项仍待人工核实。",
+  "note": "频道映射已按当前 XMLTV 的 channel id 与 display-name 核验；matched_by_xmltv_display_name 表示依据节目单显示名称或明确频道别名修正。模糊匹配和无匹配项仍待人工核实。",
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
@@ -202,9 +202,9 @@
     {
       "name": "湖北综合 HD",
       "tvg_name": "湖北综合",
-      "tvg_id": "1778",
+      "tvg_id": "289",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北经视 HD",
@@ -230,23 +230,23 @@
     {
       "name": "湖北影视 HD",
       "tvg_name": "湖北影视",
-      "tvg_id": "1779",
+      "tvg_id": "286",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北教育 HD",
       "tvg_name": "湖北教育",
-      "tvg_id": "1780",
+      "tvg_id": "287",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北垄上 HD",
       "tvg_name": "湖北垄上",
-      "tvg_id": "1785",
+      "tvg_id": "285",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北卫视 HD",
@@ -265,9 +265,9 @@
     {
       "name": "武汉新闻综合 HD",
       "tvg_name": "武汉新闻综合",
-      "tvg_id": "1787",
+      "tvg_id": "246",
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "武汉电视剧 HD",
@@ -1119,9 +1119,9 @@
     {
       "name": "湖北综合 SD",
       "tvg_name": "湖北综合",
-      "tvg_id": "1778",
+      "tvg_id": "289",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北经视 SD",
@@ -1147,23 +1147,23 @@
     {
       "name": "湖北影视 SD",
       "tvg_name": "湖北影视",
-      "tvg_id": "1779",
+      "tvg_id": "286",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北教育 SD",
       "tvg_name": "湖北教育",
-      "tvg_id": "1780",
+      "tvg_id": "287",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北垄上 SD",
       "tvg_name": "湖北垄上",
-      "tvg_id": "1785",
+      "tvg_id": "285",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "湖北卫视 SD",
@@ -1175,9 +1175,9 @@
     {
       "name": "武汉新闻综合 SD",
       "tvg_name": "武汉新闻综合",
-      "tvg_id": "1787",
+      "tvg_id": "246",
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "matched_by_xmltv_display_name"
     },
     {
       "name": "武汉电视剧 SD",
