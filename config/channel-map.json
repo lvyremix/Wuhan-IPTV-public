@@ -6,8 +6,9 @@
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
-    "with_tvg_id": 195,
-    "needs_mapping": 10
+    "with_tvg_id": 193,
+    "needs_mapping": 10,
+    "discontinued": 2
   },
   "channels": [
     {
@@ -224,9 +225,10 @@
     {
       "name": "湖北生活 HD",
       "tvg_name": "湖北生活",
-      "tvg_id": "1781",
+      "tvg_id": null,
       "group": "湖北台",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "channel_discontinued",
+      "status_note": "湖北广播电视台生活频道已于2026-07-01停止播出；当前不应期待有有效节目表。"
     },
     {
       "name": "湖北影视 HD",
@@ -1155,9 +1157,10 @@
     {
       "name": "湖北生活 SD",
       "tvg_name": "湖北生活",
-      "tvg_id": "1781",
+      "tvg_id": null,
       "group": "备用频道",
-      "epg_status": "source_id_present_unverified"
+      "epg_status": "channel_discontinued",
+      "status_note": "湖北广播电视台生活频道已于2026-07-01停止播出；当前不应期待有有效节目表。"
     },
     {
       "name": "湖北影视 SD",
