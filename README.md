@@ -1,39 +1,57 @@
 # Wuhan IPTV
 
-武汉电信 IPTV 频道与 EPG 配置整理项目。
+武汉电信 IPTV 频道映射与 XMLTV EPG 聚合项目。
 
-## 当前内容
+## 当前功能
 
-- `config/channel-map.json`：从上游武汉电信 M3U 提取的频道名称、分组和 `tvg-id`。
-- `scripts/check_epg.py`：检查频道 `tvg-id` 是否真实存在于 XMLTV 节目单中。
+- `config/channel-map.json`：频道名称、分组、EPG ID 和映射来源。
+- `scripts/check_epg.py`：检查频道 ID 是否存在于 XMLTV，并统计真正含有节目数据的频道。
+- `scripts/merge_epg.py`：合并两份 XMLTV，主源优先，补充源只补充主源没有的频道 ID。
+- GitHub Actions：定时下载、合并、检查，并将最新节目单发布到 `epg-data` 分支。
 
-## 重要说明
+## 合并后的 EPG 地址
 
-本仓库**不公开播放地址**。原始 M3U 中包含家庭内网转发地址及 FCC 参数，不应直接提交到公开仓库。请将你自己的 M3U 保存在本地或私有位置。
+首次成功运行并发布后，播放器可使用以下稳定地址：
 
-频道映射目前基于上游 M3U 中的 `tvg-id` 初步整理，**不能把“源里有 ID”直接等同于“EPG 已匹配”**。需要用实际 XMLTV 文件运行校验脚本；没有 ID 或未命中的频道必须继续补充映射。
+- 压缩版（推荐）：https://raw.githubusercontent.com/lvyremix/Wuhan-IPTV-public/epg-data/epg.xml.gz
+- 未压缩版：https://raw.githubusercontent.com/lvyremix/Wuhan-IPTV-public/epg-data/epg.xml
 
-## EPG 测试地址
+注意：首次生成前，上述文件可能尚未存在。每次 Actions 成功运行后会覆盖为最新节目单。
 
-可先用以下 XMLTV 服务做兼容性和覆盖率测试：
+## 数据来源与合并规则
 
-- 全量节目单：`https://epg.wwwsta.com/download/e.xml.gz`
-- 备用来源（51zmt）：`https://epg.51zmt.top:8001/e.xml.gz`
+- 主源：https://epg.wwwsta.com/download/e.xml.gz
+- 主源下载失败时备用：https://epg.51zmt.top:8001/e.xml.gz
+- 补充源：https://epg.ihomemix.com/epg-cn.xml.gz
 
-第三方 EPG 的频道覆盖和更新情况可能变化；本项目不会把未经核验的 ID 标记为已匹配。
+合并规则：
+1. 主源中的频道定义和节目数据优先。
+2. 补充源仅追加主源不存在的频道 ID 及其节目。
+3. 两个源出现相同频道 ID 时，不重复追加补充源数据。
+4. 频道 ID 存在不代表一定有节目；校验报告会单独统计含节目数据的频道数。
 
-## 校验方法
+补充源公开频道列表可在 https://epg.ihomemix.com/ 查看。具体频道是否有有效节目，以每次 Actions 的合并校验结果为准。
 
-下载其中一个 XMLTV 文件到本地，例如保存为 `epg.xml.gz`，然后执行：
+## 频道映射说明
+
+`channel-map.json` 中的 `tvg_id` 是供 M3U 频道使用的 EPG 标识。若频道映射使用补充源的 ID，播放列表中的对应频道也必须使用相同的 `tvg-id`，否则播放器无法按 ID 关联节目单。
+
+本仓库不公开原始 M3U 播放地址。原始源可能包含家庭内网转发地址或 FCC 参数，请勿直接提交到公开仓库。
+
+## 手动运行
+
+进入 GitHub Actions，选择 **Check EPG coverage**，点击 **Run workflow**：
+
+https://github.com/lvyremix/Wuhan-IPTV-public/actions/workflows/check-epg.yml
+
+工作流每天北京时间约 06:23 自动更新一次。
+
+## 本地校验
 
 ```bash
-python3 scripts/check_epg.py epg.xml.gz
+python3 scripts/check_epg.py epg-merged.xml.gz
 ```
 
-脚本会分别报告：已匹配、ID 在 XMLTV 中不存在、源 M3U 没有 ID 的频道。
+## 原始频道来源
 
-## 来源
-
-原始频道信息参考 [MrEsquire/myiptv](https://github.com/MrEsquire/myiptv) 的 `wuhan-IPTV-FCC.m3u`。本项目仅提取频道元数据，不复制其播放 URL。
-
-EPG 服务参考公开的 XMLTV 服务说明，实际可用性以服务端响应为准。
+原始频道信息参考 [MrEsquire/myiptv](https://github.com/MrEsquire/myiptv) 的 `wuhan-IPTV-FCC.m3u`。本项目仅整理频道元数据，不复制播放 URL。
