@@ -2,8 +2,9 @@
 """Merge two XMLTV files, preferring the primary source for duplicate channel IDs."""
 import argparse
 import gzip
+import io
+import re
 import xml.etree.ElementTree as ET
-from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
 
@@ -11,15 +12,22 @@ def opener(path):
     return gzip.open if str(path).endswith(".gz") else open
 
 
-def iter_elements(path):
+def cleaned_stream(path):
+    """Repair common XML defects before parsing."""
     with opener(path)(path, "rb") as fh:
-        for event, elem in ET.iterparse(fh, events=("start", "end")):
-            yield event, elem
+        raw = fh.read()
+    raw = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", raw)
+    raw = re.sub(
+        rb"&(?!amp;|lt;|gt;|apos;|quot;|#(?:[0-9]+|x[0-9A-Fa-f]+);)",
+        b"&amp;",
+        raw,
+    )
+    return io.BytesIO(raw)
 
 
 def root_attributes(path):
-    for event, elem in iter_elements(path):
-        if event == "start":
+    with cleaned_stream(path) as fh:
+        for event, elem in ET.iterparse(fh, events=("start",)):
             return dict(elem.attrib)
     return {}
 
@@ -31,11 +39,10 @@ def write_element(out, elem):
 
 def scan_primary(path, out):
     channel_ids = set()
+    programme_channel_ids = set()
     channel_count = 0
     programme_count = 0
-    programme_channel_ids = set()
-    attrs = root_attributes(path)
-    with opener(path)(path, "rb") as fh:
+    with cleaned_stream(path) as fh:
         for event, elem in ET.iterparse(fh, events=("end",)):
             if elem.tag == "channel":
                 channel_id = elem.get("id")
@@ -51,7 +58,7 @@ def scan_primary(path, out):
                 write_element(out, elem)
                 programme_count += 1
                 elem.clear()
-    return attrs, channel_ids, channel_count, programme_count, programme_channel_ids
+    return channel_ids, channel_count, programme_count, programme_channel_ids
 
 
 def append_secondary(path, out, primary_ids, primary_programme_ids):
@@ -60,7 +67,7 @@ def append_secondary(path, out, primary_ids, primary_programme_ids):
     programme_count = 0
     skipped_channels = 0
     skipped_programmes = 0
-    with opener(path)(path, "rb") as fh:
+    with cleaned_stream(path) as fh:
         for event, elem in ET.iterparse(fh, events=("end",)):
             if elem.tag == "channel":
                 channel_id = elem.get("id")
@@ -76,7 +83,10 @@ def append_secondary(path, out, primary_ids, primary_programme_ids):
                 elem.clear()
             elif elem.tag == "programme":
                 channel_id = elem.get("channel")
-                if channel_id in secondary_ids and (channel_id not in primary_ids or channel_id not in primary_programme_ids):
+                if channel_id in secondary_ids and (
+                    channel_id not in primary_ids
+                    or channel_id not in primary_programme_ids
+                ):
                     write_element(out, elem)
                     programme_count += 1
                 else:
@@ -98,7 +108,9 @@ def main():
     with output_opener(args.output, "wt", encoding="utf-8", newline="\n") as out:
         out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         out.write(f"<tv{attr_text}>\n")
-        _, primary_ids, p_channels, p_programmes, primary_programme_ids = scan_primary(args.primary, out)
+        primary_ids, p_channels, p_programmes, primary_programme_ids = scan_primary(
+            args.primary, out
+        )
         s_channels, s_programmes, skipped_channels, skipped_programmes = append_secondary(
             args.secondary, out, primary_ids, primary_programme_ids
         )
