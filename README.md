@@ -22,13 +22,13 @@
 
 - 主源：https://epg.wwwsta.com/download/e.xml.gz
 - 主源下载失败时备用：https://epg.51zmt.top:8001/e.xml.gz
-- 补充源：https://epg.ihomemix.com/epg-cn.xml.gz
+- 补充源：https://epg.ihomemix.com/epg-cn.xml.gz\n- 单频道补充：https://epg.pw/api/epg.xml?channel_id=586921（金色学堂）
 
 合并规则：
 1. 主源中的频道定义和节目数据优先。
 2. 补充源仅追加主源不存在的频道 ID 及其节目。
 3. 两个源出现相同频道 ID 时，不重复追加补充源数据。
-4. 频道 ID 存在不代表一定有节目；校验报告会单独统计含节目数据的频道数。
+4. 频道 ID 存在不代表一定有节目；校验报告会单独统计含节目数据的频道数。\n5. EPG.PW 当前只额外接入已核实有节目数据的金色学堂频道，不把未经确认的频道 ID 自动写入。
 
 补充源公开频道列表可在 https://epg.ihomemix.com/ 查看。具体频道是否有有效节目，以每次 Actions 的合并校验结果为准。
 
