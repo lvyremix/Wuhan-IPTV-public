@@ -6,8 +6,8 @@
   "counts": {
     "source_entries": 207,
     "unique_name_id_group": 205,
-    "with_tvg_id": 193,
-    "needs_mapping": 10,
+    "with_tvg_id": 194,
+    "needs_mapping": 9,
     "discontinued": 2
   },
   "channels": [
@@ -753,9 +753,10 @@
     {
       "name": "金色学堂 HD",
       "tvg_name": "金色学堂",
-      "tvg_id": null,
+      "tvg_id": "586921",
       "group": "专业频道",
-      "epg_status": "needs_mapping"
+      "epg_status": "matched_by_epg_pw_programme_page",
+      "epg_source": "epg.pw"
     },
     {
       "name": "乐游 HD",
@@ -1476,6 +1477,12 @@
       "name": "ihomemix",
       "url": "https://epg.ihomemix.com/epg-cn.xml.gz",
       "priority": 2
+    },
+    {
+      "name": "epg.pw",
+      "url": "https://epg.pw/api/epg.xml?channel_id=586921",
+      "priority": 3,
+      "scope": "金色学堂单频道节目单"
     }
   ]
 }
