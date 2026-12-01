@@ -6,7 +6,7 @@ on:
     - cron: "23 22 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -41,6 +41,27 @@ jobs:
           set -euo pipefail
           python3 scripts/merge_epg.py primary.xml.gz alternate.xml.gz epg-merged.xml.gz
           gzip -t epg-merged.xml.gz
+          gunzip -c epg-merged.xml.gz > epg-merged.xml
+
+      - name: Publish merged EPG
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan epg-data
+          git rm -rf . >/dev/null 2>&1 || true
+          cp epg-merged.xml.gz epg.xml.gz
+          cp epg-merged.xml epg.xml
+          cat > SOURCES.txt <<'EOF'
+          Generated from:
+          - Primary: https://epg.wwwsta.com/download/e.xml.gz (51zmt fallback if unavailable)
+          - Secondary: https://epg.ihomemix.com/epg-cn.xml.gz
+          Merge policy: primary channel IDs and programmes take precedence; secondary-only channel IDs and programmes are appended.
+          EOF
+          git add epg.xml.gz epg.xml SOURCES.txt
+          git commit -m "Update merged XMLTV data"
+          git push --force origin HEAD:epg-data
 
       - name: Validate merged EPG
         shell: bash
