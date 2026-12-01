@@ -1,0 +1,47 @@
+name: Check EPG coverage
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 22 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download XMLTV
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! curl -fL --retry 2 --connect-timeout 20 \
+            "https://epg.wwwsta.com/download/e.xml.gz" -o epg.xml.gz; then
+            echo "Primary EPG unavailable; trying 51zmt fallback."
+            curl -fL --retry 2 --connect-timeout 20 \
+              "https://epg.51zmt.top:8001/e.xml.gz" -o epg.xml.gz
+          fi
+          gzip -t epg.xml.gz
+
+      - name: Validate channel IDs
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check_epg.py epg.xml.gz > epg-report.txt 2>&1
+          result=$?
+          cat epg-report.txt
+          {
+            echo "## EPG coverage report"
+            echo
+            echo 'Source: primary epg.wwwsta.com; fallback 51zmt if download fails.'
+            echo
+            echo '~~~text'
+            cat epg-report.txt
+            echo '~~~'
+            echo
+            echo "Validation exit code: $result (non-zero means mapping is incomplete)."
+          } >> "$GITHUB_STEP_SUMMARY"
