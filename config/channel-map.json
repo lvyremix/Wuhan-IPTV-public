@@ -1,0 +1,1449 @@
+{
+  "schema_version": 1,
+  "source_playlist": "MrEsquire/myiptv:wuhan-IPTV-FCC.m3u",
+  "generated_at": "2026-12-01",
+  "note": "仅整理频道名称、分组和上游 tvg-id；未复制播放地址、内网地址、FCC 参数或台标 URL。tvg-id 尚未与实际 XMLTV <channel id> 全量核验。",
+  "counts": {
+    "source_entries": 207,
+    "unique_name_id_group": 205,
+    "with_tvg_id": 181,
+    "needs_mapping": 24
+  },
+  "channels": [
+    {
+      "name": "CCTV-1 HD",
+      "tvg_name": "CCTV-1",
+      "tvg_id": "1",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-2 HD",
+      "tvg_name": "CCTV-2",
+      "tvg_id": "2",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-3 HD",
+      "tvg_name": "CCTV-3",
+      "tvg_id": "3",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-4 HD",
+      "tvg_name": "CCTV-4",
+      "tvg_id": "4",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-5 HD",
+      "tvg_name": "CCTV-5",
+      "tvg_id": "5",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-6 HD",
+      "tvg_name": "CCTV-6",
+      "tvg_id": "7",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-7 HD",
+      "tvg_name": "CCTV-7",
+      "tvg_id": "8",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-8 HD",
+      "tvg_name": "CCTV-8",
+      "tvg_id": "9",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-9 HD",
+      "tvg_name": "CCTV-9",
+      "tvg_id": "10",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-10 HD",
+      "tvg_name": "CCTV-10",
+      "tvg_id": "11",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-11 HD",
+      "tvg_name": "CCTV-11",
+      "tvg_id": "12",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-12 HD",
+      "tvg_name": "CCTV-12",
+      "tvg_id": "13",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-13 HD",
+      "tvg_name": "CCTV-13",
+      "tvg_id": "14",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-14 HD",
+      "tvg_name": "CCTV-14",
+      "tvg_id": "15",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-15 HD",
+      "tvg_name": "CCTV-15",
+      "tvg_id": "16",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-16 4K",
+      "tvg_name": "CCTV-16",
+      "tvg_id": "7249",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-17 HD",
+      "tvg_name": "CCTV-17",
+      "tvg_id": "17",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-4K 4K",
+      "tvg_name": "CCTV-4K",
+      "tvg_id": "106",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-4 美洲 HD",
+      "tvg_name": "CCTV-4 美洲",
+      "tvg_id": "23",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-4 欧洲 HD",
+      "tvg_name": "CCTV-4 欧洲",
+      "tvg_id": "22",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-5+ HD",
+      "tvg_name": "CCTV-5+",
+      "tvg_id": "6",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CGTN HD",
+      "tvg_name": "CGTN",
+      "tvg_id": "20",
+      "group": "中央台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CGTN-纪录 HD",
+      "tvg_name": "CGTN-纪录",
+      "tvg_id": null,
+      "group": "中央台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "CGTN-法语 HD",
+      "tvg_name": "CGTN-法语",
+      "tvg_id": null,
+      "group": "中央台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "CGTN-俄语 HD",
+      "tvg_name": "CGTN-俄语",
+      "tvg_id": null,
+      "group": "中央台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "CGTN-西班牙语 HD",
+      "tvg_name": "CGTN-西班牙语",
+      "tvg_id": null,
+      "group": "中央台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "CGTN-阿拉伯语 HD",
+      "tvg_name": "CGTN-阿拉伯语",
+      "tvg_id": null,
+      "group": "中央台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "湖北综合 HD",
+      "tvg_name": "湖北综合",
+      "tvg_id": "1778",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北经视 HD",
+      "tvg_name": "湖北经视",
+      "tvg_id": "1784",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北公共·新闻 HD",
+      "tvg_name": "湖北公共·新闻",
+      "tvg_id": "1783",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北生活 HD",
+      "tvg_name": "湖北生活",
+      "tvg_id": "1781",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北影视 HD",
+      "tvg_name": "湖北影视",
+      "tvg_id": "1779",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北教育 HD",
+      "tvg_name": "湖北教育",
+      "tvg_id": "1780",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北垄上 HD",
+      "tvg_name": "湖北垄上",
+      "tvg_id": "1785",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北卫视 HD",
+      "tvg_name": "湖北卫视",
+      "tvg_id": "48",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "中国交通·湖北 HD",
+      "tvg_name": "中国交通·湖北",
+      "tvg_id": "1994",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉新闻综合 HD",
+      "tvg_name": "武汉新闻综合",
+      "tvg_id": "1787",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉电视剧 HD",
+      "tvg_name": "武汉电视剧",
+      "tvg_id": "1788",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉科技生活 HD",
+      "tvg_name": "武汉科技生活",
+      "tvg_id": "1789",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉文体 HD",
+      "tvg_name": "武汉文体",
+      "tvg_id": "1791",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉教育 HD",
+      "tvg_name": "武汉教育",
+      "tvg_id": "1795",
+      "group": "湖北台",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "蔡甸综合 HD",
+      "tvg_name": "蔡甸综合",
+      "tvg_id": null,
+      "group": "湖北台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "阳新综合 HD",
+      "tvg_name": "阳新综合",
+      "tvg_id": null,
+      "group": "湖北台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "房县综合 HD",
+      "tvg_name": "房县综合",
+      "tvg_id": null,
+      "group": "湖北台",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "北京卫视 4KHDR",
+      "tvg_name": "北京卫视",
+      "tvg_id": "30",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东方卫视 4KHDR",
+      "tvg_name": "东方卫视",
+      "tvg_id": "31",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖南卫视 4KHDR",
+      "tvg_name": "湖南卫视",
+      "tvg_id": "27",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "浙江卫视 4KHDR",
+      "tvg_name": "浙江卫视",
+      "tvg_id": "28",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江苏卫视 4KHDR",
+      "tvg_name": "江苏卫视",
+      "tvg_id": "29",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "广东卫视 4KHDR",
+      "tvg_name": "广东卫视",
+      "tvg_id": "33",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "深圳卫视 4KHDR",
+      "tvg_name": "深圳卫视",
+      "tvg_id": "34",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山东卫视 4KHDR",
+      "tvg_name": "山东卫视",
+      "tvg_id": "38",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "四川卫视 4KHDR",
+      "tvg_name": "四川卫视",
+      "tvg_id": "56",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "天津卫视 HD",
+      "tvg_name": "天津卫视",
+      "tvg_id": "39",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "重庆卫视 HD",
+      "tvg_name": "重庆卫视",
+      "tvg_id": "40",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "凤凰中文台 HD",
+      "tvg_name": "凤凰中文",
+      "tvg_id": "141",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "凤凰资讯台 HD",
+      "tvg_name": "凤凰资讯",
+      "tvg_id": "142",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "安徽卫视 HD",
+      "tvg_name": "安徽卫视",
+      "tvg_id": "32",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "辽宁卫视 HD",
+      "tvg_name": "辽宁卫视",
+      "tvg_id": "36",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "海南卫视 HD",
+      "tvg_name": "海南卫视",
+      "tvg_id": "37",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东南卫视 HD",
+      "tvg_name": "东南卫视",
+      "tvg_id": "41",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "甘肃卫视 HD",
+      "tvg_name": "甘肃卫视",
+      "tvg_id": "42",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "广西卫视 HD",
+      "tvg_name": "广西卫视",
+      "tvg_id": "43",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "贵州卫视 HD",
+      "tvg_name": "贵州卫视",
+      "tvg_id": "44",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "河北卫视 HD",
+      "tvg_name": "河北卫视",
+      "tvg_id": "45",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "黑龙江卫视 HD",
+      "tvg_name": "黑龙江卫视",
+      "tvg_id": "46",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "河南卫视 HD",
+      "tvg_name": "河南卫视",
+      "tvg_id": "47",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江西卫视 HD",
+      "tvg_name": "江西卫视",
+      "tvg_id": "50",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "吉林卫视 HD",
+      "tvg_name": "吉林卫视",
+      "tvg_id": "51",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "内蒙古卫视 SD",
+      "tvg_name": "内蒙古卫视",
+      "tvg_id": "52",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "宁夏卫视 HD",
+      "tvg_name": "宁夏卫视",
+      "tvg_id": "53",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山西卫视 SD",
+      "tvg_name": "山西卫视",
+      "tvg_id": "54",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "陕西卫视 SD",
+      "tvg_name": "陕西卫视",
+      "tvg_id": "55",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "云南卫视 HD",
+      "tvg_name": "云南卫视",
+      "tvg_id": "58",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "青海卫视 HD",
+      "tvg_name": "青海卫视",
+      "tvg_id": "59",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "西藏卫视 HD",
+      "tvg_name": "西藏卫视",
+      "tvg_id": "71",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "新疆卫视 HD",
+      "tvg_name": "新疆卫视",
+      "tvg_id": "57",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "兵团卫视 HD",
+      "tvg_name": "兵团卫视",
+      "tvg_id": "61",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "三沙卫视 SD",
+      "tvg_name": "三沙卫视",
+      "tvg_id": "72",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "厦门卫视 SD",
+      "tvg_name": "厦门卫视",
+      "tvg_id": "68",
+      "group": "卫视频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山东教育卫视 SD",
+      "tvg_name": "山东教育卫视",
+      "tvg_id": null,
+      "group": "卫视频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "CHC影迷电影 HD",
+      "tvg_name": "CHC影迷电影",
+      "tvg_id": "6241",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CHC动作电影 HD",
+      "tvg_name": "CHC动作电影",
+      "tvg_id": "6245",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CHC家庭影院 HD",
+      "tvg_name": "CHC家庭影院",
+      "tvg_id": "6246",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-第一剧场 HD",
+      "tvg_name": "CCTV-第一剧场",
+      "tvg_id": "6558",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-怀旧剧场 HD",
+      "tvg_name": "CCTV-怀旧剧场",
+      "tvg_id": "6562",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-世界地理 HD",
+      "tvg_name": "CCTV-世界地理",
+      "tvg_id": "6560",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-兵器科技 HD",
+      "tvg_name": "CCTV-兵器科技",
+      "tvg_id": "6563",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-女性时尚 HD",
+      "tvg_name": "CCTV-女性时尚",
+      "tvg_id": "61564",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-风云音乐 HD",
+      "tvg_name": "CCTV-风云音乐",
+      "tvg_id": "6557",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-风云足球 HD",
+      "tvg_name": "CCTV-风云足球",
+      "tvg_id": "6000",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-央视台球 HD",
+      "tvg_name": "CCTV-央视台球",
+      "tvg_id": "6584",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-高尔夫·网球 HD",
+      "tvg_name": "CCTV-高尔夫·网球",
+      "tvg_id": "6568",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-电视指南 SD",
+      "tvg_name": "CCTV-电视指南",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "中央新影-中学生 HD",
+      "tvg_name": "中央新影-中学生",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "中央新影-老故事 SD",
+      "tvg_name": "中央新影-老故事",
+      "tvg_id": "6594",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CETV-1 HD",
+      "tvg_name": "CETV-1",
+      "tvg_id": "73",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CETV-2 SD",
+      "tvg_name": "CETV-2",
+      "tvg_id": "74",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CETV-4 HD",
+      "tvg_name": "CETV-4",
+      "tvg_id": "7245",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "欢笑剧场 4K",
+      "tvg_name": "欢笑剧场",
+      "tvg_id": "1977",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "都市剧场 HD",
+      "tvg_name": "都市剧场",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "生活时尚 HD",
+      "tvg_name": "生活时尚",
+      "tvg_id": "1981",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东方财经 HD",
+      "tvg_name": "东方财经",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "法制天地 HD",
+      "tvg_name": "法制天地",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "金色学堂 HD",
+      "tvg_name": "金色学堂",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "乐游 HD",
+      "tvg_name": "乐游",
+      "tvg_id": "1976",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "游戏风云 HD",
+      "tvg_name": "游戏风云",
+      "tvg_id": "1983",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "动漫秀场 HD",
+      "tvg_name": "动漫秀场",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "卡酷少儿 HD",
+      "tvg_name": "卡酷少儿",
+      "tvg_id": "67",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "金鹰卡通 HD",
+      "tvg_name": "金鹰卡通",
+      "tvg_id": "69",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "金鹰纪实 HD",
+      "tvg_name": "金鹰纪实",
+      "tvg_id": "2025",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "茶频道 HD",
+      "tvg_name": "茶频道",
+      "tvg_id": "6585",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "快乐垂钓 HD",
+      "tvg_name": "快乐垂钓",
+      "tvg_id": "6595",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "先锋乒羽 SD",
+      "tvg_name": "先锋乒羽",
+      "tvg_id": "6602",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "梨园频道 HD",
+      "tvg_name": "梨园频道",
+      "tvg_id": "6555",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "文物宝库 HD",
+      "tvg_name": "文物宝库",
+      "tvg_id": "6591",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武术世界 HD",
+      "tvg_name": "武术世界",
+      "tvg_id": "6586",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "四海钓鱼 HD",
+      "tvg_name": "四海钓鱼",
+      "tvg_id": "6606",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "环球奇观 SD",
+      "tvg_name": "环球奇观",
+      "tvg_id": "6589",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "新动漫 SD",
+      "tvg_name": "新动漫",
+      "tvg_id": "1307",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "财富天下 SD",
+      "tvg_name": "财富天下",
+      "tvg_id": "6623",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "国学频道 SD",
+      "tvg_name": "国学频道",
+      "tvg_id": "6590",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "书画频道 SD",
+      "tvg_name": "书画频道",
+      "tvg_id": "6596",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "汽摩 SD",
+      "tvg_name": "汽摩",
+      "tvg_id": "6573",
+      "group": "专业频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "中华特产 HD",
+      "tvg_name": "中华特产",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "央广购物 SD",
+      "tvg_name": "央广购物",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "聚鲨环球精选 SD",
+      "tvg_name": "聚鲨环球精选",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "优购物 SD",
+      "tvg_name": "优购物",
+      "tvg_id": null,
+      "group": "专业频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "湖南卫视 4KHDR",
+      "tvg_name": "湖南卫视",
+      "tvg_id": "27",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "浙江卫视 4KHDR",
+      "tvg_name": "浙江卫视",
+      "tvg_id": "28",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江苏卫视 4KHDR",
+      "tvg_name": "江苏卫视",
+      "tvg_id": "29",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山东卫视 4KHDR",
+      "tvg_name": "山东卫视",
+      "tvg_id": "38",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "四川卫视 4KHDR",
+      "tvg_name": "四川卫视",
+      "tvg_id": "56",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV16 HD",
+      "tvg_name": "CCTV-16",
+      "tvg_id": "7249",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "北京卫视 HD",
+      "tvg_name": "北京卫视",
+      "tvg_id": "30",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东方卫视 HD",
+      "tvg_name": "东方卫视",
+      "tvg_id": "31",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖南卫视 HD",
+      "tvg_name": "湖南卫视",
+      "tvg_id": "27",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "浙江卫视 HD",
+      "tvg_name": "浙江卫视",
+      "tvg_id": "28",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江苏卫视 HD",
+      "tvg_name": "江苏卫视",
+      "tvg_id": "29",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "广东卫视 HD",
+      "tvg_name": "广东卫视",
+      "tvg_id": "33",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "深圳卫视 HD",
+      "tvg_name": "深圳卫视",
+      "tvg_id": "34",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山东卫视 HD",
+      "tvg_name": "山东卫视",
+      "tvg_id": "38",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "四川卫视 HD",
+      "tvg_name": "四川卫视",
+      "tvg_id": "56",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "河北卫视 HD",
+      "tvg_name": "河北卫视",
+      "tvg_id": "45",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-1 SD",
+      "tvg_name": "CCTV-1",
+      "tvg_id": "1",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-2 SD",
+      "tvg_name": "CCTV-2",
+      "tvg_id": "2",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-4 SD",
+      "tvg_name": "CCTV-4",
+      "tvg_id": "4",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-7 SD",
+      "tvg_name": "CCTV-7",
+      "tvg_id": "8",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-9 SD",
+      "tvg_name": "CCTV-9",
+      "tvg_id": "10",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-10 SD",
+      "tvg_name": "CCTV-10",
+      "tvg_id": "11",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-11 SD",
+      "tvg_name": "CCTV-11",
+      "tvg_id": "12",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-12 SD",
+      "tvg_name": "CCTV-12",
+      "tvg_id": "13",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-13 SD",
+      "tvg_name": "CCTV-13",
+      "tvg_id": "14",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-14 SD",
+      "tvg_name": "CCTV-14",
+      "tvg_id": "15",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-15 SD",
+      "tvg_name": "CCTV-15",
+      "tvg_id": "16",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-17 SD",
+      "tvg_name": "CCTV-17",
+      "tvg_id": "17",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CCTV-5+ SD",
+      "tvg_name": "CCTV-5+",
+      "tvg_id": "6",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CGTN SD",
+      "tvg_name": "CGTN",
+      "tvg_id": "20",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北综合 SD",
+      "tvg_name": "湖北综合",
+      "tvg_id": "1778",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北经视 SD",
+      "tvg_name": "湖北经视",
+      "tvg_id": "1784",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北公共·新闻 SD",
+      "tvg_name": "湖北公共·新闻",
+      "tvg_id": "1783",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北生活 SD",
+      "tvg_name": "湖北生活",
+      "tvg_id": "1781",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北影视 SD",
+      "tvg_name": "湖北影视",
+      "tvg_id": "1779",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北教育 SD",
+      "tvg_name": "湖北教育",
+      "tvg_id": "1780",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北垄上 SD",
+      "tvg_name": "湖北垄上",
+      "tvg_id": "1785",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖北卫视 SD",
+      "tvg_name": "湖北卫视",
+      "tvg_id": "48",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉新闻综合 SD",
+      "tvg_name": "武汉新闻综合",
+      "tvg_id": "1787",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉电视剧 SD",
+      "tvg_name": "武汉电视剧",
+      "tvg_id": "1788",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉科技生活 SD",
+      "tvg_name": "武汉科技生活",
+      "tvg_id": "1789",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "武汉文体 SD",
+      "tvg_name": "武汉文体",
+      "tvg_id": "1791",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "北京卫视 SD",
+      "tvg_name": "北京卫视",
+      "tvg_id": "30",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东方卫视 SD",
+      "tvg_name": "东方卫视",
+      "tvg_id": "31",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "天津卫视 SD",
+      "tvg_name": "天津卫视",
+      "tvg_id": "39",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "重庆卫视 SD",
+      "tvg_name": "重庆卫视",
+      "tvg_id": "40",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "湖南卫视 SD",
+      "tvg_name": "湖南卫视",
+      "tvg_id": "27",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "浙江卫视 SD",
+      "tvg_name": "浙江卫视",
+      "tvg_id": "28",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江苏卫视 SD",
+      "tvg_name": "江苏卫视",
+      "tvg_id": "29",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "安徽卫视 SD",
+      "tvg_name": "安徽卫视",
+      "tvg_id": "32",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "广东卫视 SD",
+      "tvg_name": "广东卫视",
+      "tvg_id": "33",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "深圳卫视 SD",
+      "tvg_name": "深圳卫视",
+      "tvg_id": "34",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "辽宁卫视 SD",
+      "tvg_name": "辽宁卫视",
+      "tvg_id": "36",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "海南卫视 SD",
+      "tvg_name": "海南卫视",
+      "tvg_id": "37",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "山东卫视 SD",
+      "tvg_name": "山东卫视",
+      "tvg_id": "38",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "东南卫视 SD",
+      "tvg_name": "东南卫视",
+      "tvg_id": "41",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "甘肃卫视 SD",
+      "tvg_name": "甘肃卫视",
+      "tvg_id": "42",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "广西卫视 SD",
+      "tvg_name": "广西卫视",
+      "tvg_id": "43",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "贵州卫视 SD",
+      "tvg_name": "贵州卫视",
+      "tvg_id": "44",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "河北卫视 SD",
+      "tvg_name": "河北卫视",
+      "tvg_id": "45",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "黑龙江卫视 SD",
+      "tvg_name": "黑龙江卫视",
+      "tvg_id": "46",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "河南卫视 SD",
+      "tvg_name": "河南卫视",
+      "tvg_id": "47",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "江西卫视 SD",
+      "tvg_name": "江西卫视",
+      "tvg_id": "50",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "吉林卫视 SD",
+      "tvg_name": "吉林卫视",
+      "tvg_id": "51",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "宁夏卫视 SD",
+      "tvg_name": "宁夏卫视",
+      "tvg_id": "53",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "四川卫视 SD",
+      "tvg_name": "四川卫视",
+      "tvg_id": "56",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "云南卫视 SD",
+      "tvg_name": "云南卫视",
+      "tvg_id": "58",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "青海卫视 SD",
+      "tvg_name": "青海卫视",
+      "tvg_id": "59",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "西藏卫视 SD",
+      "tvg_name": "西藏卫视",
+      "tvg_id": "71",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "新疆卫视 SD",
+      "tvg_name": "新疆卫视",
+      "tvg_id": "57",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "兵团卫视 SD",
+      "tvg_name": "兵团卫视",
+      "tvg_id": "61",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "卡酷少儿 SD",
+      "tvg_name": "卡酷少儿",
+      "tvg_id": "67",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "金鹰卡通 SD",
+      "tvg_name": "金鹰卡通",
+      "tvg_id": "69",
+      "group": "备用频道",
+      "epg_status": "source_id_present_unverified"
+    },
+    {
+      "name": "CETV-4 SD",
+      "tvg_name": "CETV-4",
+      "tvg_id": null,
+      "group": "备用频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "优购物 SD",
+      "tvg_name": "优购物",
+      "tvg_id": null,
+      "group": "备用频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "九屏导视",
+      "tvg_name": "九屏导视",
+      "tvg_id": null,
+      "group": "测试频道",
+      "epg_status": "needs_mapping"
+    },
+    {
+      "name": "四屏导视",
+      "tvg_name": "四屏导视",
+      "tvg_id": null,
+      "group": "测试频道",
+      "epg_status": "needs_mapping"
+    }
+  ]
+}
