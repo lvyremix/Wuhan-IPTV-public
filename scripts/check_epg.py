@@ -75,6 +75,7 @@ def main():
     xml_ids = set()
     names_by_id = defaultdict(set)
     ids_by_name = defaultdict(set)
+    programme_counts = defaultdict(int)
     for channel in root.findall("channel"):
         channel_id = channel.get("id")
         if not channel_id:
@@ -88,13 +89,23 @@ def main():
                 if key:
                     ids_by_name[key].add(channel_id)
 
+    for programme in root.findall("programme"):
+        channel_id = programme.get("channel")
+        if channel_id:
+            programme_counts[channel_id] += 1
+
     channels = data["channels"]
     present = [c for c in channels if c.get("tvg_id") and c["tvg_id"] in xml_ids]
+    present_with_programmes = [c for c in present if programme_counts.get(c["tvg_id"], 0) > 0]
+    channels_with_programmes = sum(1 for channel_id in xml_ids if programme_counts.get(channel_id, 0) > 0)
     absent = [c for c in channels if c.get("tvg_id") and c["tvg_id"] not in xml_ids]
     missing = [c for c in channels if not c.get("tvg_id")]
 
     print(f"XMLTV channel IDs: {len(xml_ids)}")
     print(f"Matched by existing tvg-id: {len(present)}")
+    print(f"Matched channels with programme entries: {len(present_with_programmes)}")
+    print(f"Matched channels without programme entries: {len(present) - len(present_with_programmes)}")
+    print(f"XMLTV channels with programme entries: {channels_with_programmes}")
     print(f"IDs not found in XMLTV: {len(absent)}")
     print(f"Channels needing an ID: {len(missing)}")
     print(f"Forbidden XML control bytes removed: {removed_controls}")
