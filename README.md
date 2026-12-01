@@ -36,7 +36,7 @@
 
 `channel-map.json` 中的 `tvg_id` 是供 M3U 频道使用的 EPG 标识。若频道映射使用补充源的 ID，播放列表中的对应频道也必须使用相同的 `tvg-id`，否则播放器无法按 ID 关联节目单。
 
-本仓库不公开原始 M3U 播放地址。原始源可能包含家庭内网转发地址或 FCC 参数，请勿直接提交到公开仓库。
+本仓库不公开原始 M3U 播放地址。原始源可能包含家庭内网转发地址或 FCC 参数，请勿直接提交到公开仓库。\n\n可在自己的电脑上用映射文件修改本地 M3U 的 `tvg-id`，脚本不会上传或打印播放 URL：\n\n```bash\npython3 scripts/apply_channel_map.py your-original.m3u wuhan-mapped.m3u\n```\n\n脚本只修改能唯一确认的频道；名称歧义或未匹配的频道会原样保留，并在终端给出统计。
 
 ## 手动运行
 
