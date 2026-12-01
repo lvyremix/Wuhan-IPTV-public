@@ -44,7 +44,7 @@
 
 https://github.com/lvyremix/Wuhan-IPTV-public/actions/workflows/check-epg.yml
 
-工作流每天北京时间约 06:23 自动更新一次。
+频道映射、脚本或工作流更新后会自动运行；此外每天北京时间约 06:23 自动更新一次，也可手动触发。
 
 ## 本地校验
 
