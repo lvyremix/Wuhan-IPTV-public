@@ -80,6 +80,21 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0
 
+      - name: Check publication size
+        shell: bash
+        run: |
+          set -euo pipefail
+          limit=$((100 * 1024 * 1024))
+          gzip -t epg-merged.xml.gz
+          python3 scripts/cap_plain_epg.py epg-merged.xml --max-bytes "$limit"
+          for file in epg-merged.xml.gz epg-merged.xml; do
+            bytes=$(wc -c < "$file")
+            if (( bytes == 0 || bytes > limit )); then
+              echo "::error::$file is $bytes bytes (maximum $limit)"
+              exit 1
+            fi
+          done
+
       - name: Publish merged EPG
         shell: bash
         run: |
