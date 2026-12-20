@@ -16,7 +16,7 @@
 - 压缩版（推荐）：https://raw.githubusercontent.com/lvyremix/Wuhan-IPTV-public/epg-data/epg.xml.gz
 - 未压缩版：https://raw.githubusercontent.com/lvyremix/Wuhan-IPTV-public/epg-data/epg.xml
 
-注意：首次生成前，上述文件可能尚未存在。每次 Actions 成功运行后会覆盖为最新节目单。
+压缩版始终保留全部已合并节目，两个地址都不变。未压缩版平时与压缩版内容相同；若超过 GitHub 的 100 MiB 单文件限制，则保留所有频道定义，按从前 24 小时到未来 7、3 或 1 天（选能放下的最长窗口）保留节目。需要完整节目范围时请使用压缩版。
 
 ## 数据来源与合并规则
 
