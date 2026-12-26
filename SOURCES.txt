@@ -1,0 +1,4 @@
+Generated from:
+- Primary: https://epg.wwwsta.com/download/e.xml.gz (51zmt fallback if unavailable)
+- Secondary: https://epg.ihomemix.com/epg-cn.xml.gz
+Merge policy: primary channel IDs and programmes take precedence; secondary-only channel IDs and programmes are appended.
